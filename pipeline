@@ -3,7 +3,7 @@ pipeline {
     agent { label 'Abbas' }
     
     stages{
-        stage("Hello"){
+        stage("Initial"){
             steps{
                 script{
                     hello()
