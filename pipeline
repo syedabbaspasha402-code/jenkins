@@ -1,0 +1,53 @@
+@Library("sharedlibtest") _
+pipeline {
+    agent { label 'Abbas' }
+    
+    stages{
+        stage("Hello"){
+            steps{
+                script{
+                    hello()
+                }
+            }
+        }
+        stage("code"){
+            steps{
+                script{
+                clone()
+                }
+            }
+        }
+        stage('Build'){
+            steps{
+                echo 'lets build'
+                sh "whoami"
+                sh "docker build -t notes-app:latest ."
+            }
+            
+        }
+        stage('Test'){
+            steps {
+                echo 'lets test'
+            }
+            
+        }
+      stage('Push DockerHUB and deploy') {
+    steps {
+        withCredentials([usernamePassword(
+            credentialsId: 'Docker',
+            usernameVariable: 'dockerHubUser',
+            passwordVariable: 'dockerHubPass'
+        )]) {
+            sh '''
+                echo "$dockerHubPass" | docker login -u "$dockerHubUser" --password-stdin
+            '''
+            sh 'docker tag notes-app:latest admin3135/notes-app:latest'
+            sh 'docker push admin3135/notes-app:latest'
+            echo 'Deploying application'
+            sh 'docker rm -f notes-app || true'
+            sh 'docker run -d --name notes-app -p 8000:8000 admin3135/notes-app:latest'
+        }
+    }
+}
+}
+}
