@@ -10,7 +10,7 @@ pipeline {
                 }
             }
         }
-        stage("code"){
+        stage("codeClone"){
             steps{
                 script{
                 clone()
