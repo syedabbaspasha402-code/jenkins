@@ -21,6 +21,11 @@ pipeline {
             steps{
                 echo 'lets build'
                 sh "whoami"
+                sh '''
+                pwd
+                ls -la 
+                find . -name Dockerfile
+                '''
                 sh "docker build -t notes-app:latest ."
             }
             
